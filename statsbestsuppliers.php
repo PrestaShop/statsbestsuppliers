@@ -144,7 +144,7 @@ class statsbestsuppliers extends ModuleGrid
 				GROUP BY p.id_supplier';
         if (Validate::IsName($this->_sort)) {
             $this->query .= ' ORDER BY `' . $this->_sort . '`';
-            if (isset($this->_direction) && Validate::isSortDirection($this->_direction)) {
+            if (!empty($this->_direction) && Validate::isSortDirection($this->_direction)) {
                 $this->query .= ' ' . $this->_direction;
             }
         }
